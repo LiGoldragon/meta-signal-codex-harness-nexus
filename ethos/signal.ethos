@@ -1,5 +1,5 @@
 Signal
-[ harness:FilePath ]
+[ :harness:FilePath ]
 [ Configure.Set
   Subscribe ]
 [ Configured.Set
