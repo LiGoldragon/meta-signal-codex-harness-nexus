@@ -67,6 +67,41 @@ pub struct SessionsDirectories(pub alloc::vec::Vec<harness::FilePath>);
 )]
 pub struct ThreadDatabases(pub alloc::vec::Vec<harness::FilePath>);
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct HookName(pub alloc::string::String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Hooks(pub alloc::vec::Vec<HookName>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct HookClient(pub alloc::string::String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct CodexHomes(pub alloc::vec::Vec<harness::FilePath>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct CodexExecutable(pub alloc::string::String);
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -79,6 +114,11 @@ pub enum Set {
     SessionsDirectories(SessionsDirectories),
     ThreadDatabases(ThreadDatabases),
     SubscriberCapacity(Capacity),
+    Hooks(Hooks),
+    RemoveHook(HookName),
+    HookClient(HookClient),
+    CodexHomes(CodexHomes),
+    CodexExecutable(CodexExecutable),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -100,6 +140,46 @@ pub struct Configuration {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct HookConfiguration {
+    pub hooks: Hooks,
+    pub hook_client_option: core::option::Option<HookClient>,
+    pub codex_homes_option: core::option::Option<CodexHomes>,
+    pub codex_executable_option: core::option::Option<CodexExecutable>,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Installation {
+    Installed,
+    Untrusted(Diagnostic),
+    Unmerged(Diagnostic),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct HomeInstallation {
+    pub file_path: harness::FilePath,
+    pub installation: Installation,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Installations(pub alloc::vec::Vec<HomeInstallation>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct AwaitedDirectories(pub alloc::vec::Vec<harness::FilePath>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -109,7 +189,9 @@ pub struct AwaitedDirectories(pub alloc::vec::Vec<harness::FilePath>);
 )]
 pub struct ConfigurationReadout {
     pub configuration: Configuration,
+    pub hook_configuration: HookConfiguration,
     pub awaited_directories: AwaitedDirectories,
+    pub installations: Installations,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -120,6 +202,7 @@ pub struct ConfigurationReadout {
 pub enum ConfigurationChange {
     Set(Set),
     AwaitedDirectories(AwaitedDirectories),
+    Installations(Installations),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]

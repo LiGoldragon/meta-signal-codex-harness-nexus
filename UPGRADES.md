@@ -1,5 +1,24 @@
 # Upgrades
 
+## 0.7.0 — the hooks as configuration (guuc 253, p1j5)
+
+A wire change: the contract's text changed, so its digest moved, and a peer
+built before it is refused at the greeting.
+
+- `Set` gains the hook settings: `Hooks.⟦ HookName ⟧`, which replaces the
+  list, `RemoveHook.HookName`, `HookClient`, the absolute path of the hook
+  client Codex runs, `CodexHomes`, the Codex homes the hooks are installed
+  into, and `CodexExecutable`, the absolute path of the `codex` whose app
+  server records the hooks' trust.
+- `HookConfiguration` holds them. `Configuration` is unchanged.
+- `Installation` is how the hooks were last installed in one home:
+  `Installed`, `Untrusted.Diagnostic` when the merge was kept but the trust
+  could not be recorded, or `Unmerged.Diagnostic`. `Installations` holds one
+  per home.
+- `ConfigurationReadout` gains `HookConfiguration` and `Installations`, and
+  `ConfigurationChange` gains `Installations`. `Configuration` and
+  `HookConfiguration` each follow a `Set` and take their own settings.
+
 ## 0.6.0 — onto ethos-zero 36 and signal 13
 
 A wire change: the contract's text changed, so its digest moved, and a peer

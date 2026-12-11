@@ -13,22 +13,45 @@ Signal
   IdentityProducer.String
   SessionsDirectories.⟦ FilePath ⟧
   ThreadDatabases.⟦ FilePath ⟧
+  HookName.String
+  Hooks.⟦ HookName ⟧
+  HookClient.String
+  CodexHomes.⟦ FilePath ⟧
+  CodexExecutable.String
   Set.[ TextBudget
         FlowsRoot
         IdentityProducer
         SessionsDirectories
         ThreadDatabases
-        SubscriberCapacity.Capacity ]
+        SubscriberCapacity.Capacity
+        Hooks
+        RemoveHook.HookName
+        HookClient
+        CodexHomes
+        CodexExecutable ]
   Configuration.{ Option<TextBudget>
                   Option<FlowsRoot>
                   Option<IdentityProducer>
                   Option<SessionsDirectories>
                   Option<ThreadDatabases>
                   Option<Capacity> }
+  HookConfiguration.{ Hooks
+                      Option<HookClient>
+                      Option<CodexHomes>
+                      Option<CodexExecutable> }
+  Installation.[ Installed
+                 Untrusted.Diagnostic
+                 Unmerged.Diagnostic ]
+  HomeInstallation.{ FilePath Installation }
+  Installations.⟦ HomeInstallation ⟧
   AwaitedDirectories.⟦ FilePath ⟧
-  ConfigurationReadout.{ Configuration AwaitedDirectories }
+  ConfigurationReadout.{ Configuration
+                         HookConfiguration
+                         AwaitedDirectories
+                         Installations }
   ConfigurationChange.[ Set
-                        AwaitedDirectories ]
+                        AwaitedDirectories
+                        Installations ]
   ConfigurationField.[ TextBudget
                        FlowsRoot
                        IdentityProducer

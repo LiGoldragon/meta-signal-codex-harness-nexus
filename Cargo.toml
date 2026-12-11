@@ -1,6 +1,6 @@
 [package]
 name = "meta-signal-codex-harness-nexus"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -22,3 +22,7 @@ protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fba
 unsafe_code = "forbid"
 unused = { level = "warn", priority = -1 }
 dead_code = "warn"
+
+# The generated contract is committed byte for byte from its ethos source.
+[lints.clippy]
+large_enum_variant = "allow"
