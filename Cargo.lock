@@ -422,7 +422,7 @@ dependencies = [
 [[package]]
 name = "signal-codex-harness-nexus"
 version = "0.9.0"
-source = "git+https://github.com/LiGoldragon/signal-codex-harness-nexus?rev=1c79561c31c5f324ae0e33050c805170e2c79690#1c79561c31c5f324ae0e33050c805170e2c79690"
+source = "git+https://github.com/LiGoldragon/signal-codex-harness-nexus?rev=7b8f14916f694572dc6adf2f82eb22667fccb43c#7b8f14916f694572dc6adf2f82eb22667fccb43c"
 dependencies = [
  "datom-codec",
  "harness-nexus-library",

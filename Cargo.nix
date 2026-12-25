@@ -1449,8 +1449,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-codex-harness-nexus";
-          rev = "1c79561c31c5f324ae0e33050c805170e2c79690";
-          sha256 = "0h7rk26x5chvkm2cg3b58qv3qz8d7ill5lmji6h2f3lcv1hipip1";
+          rev = "7b8f14916f694572dc6adf2f82eb22667fccb43c";
+          sha256 = "003cjpk0vafnhpmm37pvvl6h1s7l8hjsix65z8avz7sxy34dfzlw";
         };
         libName = "signal_codex_harness_nexus";
         dependencies = [
