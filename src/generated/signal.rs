@@ -32,26 +32,41 @@ pub struct TextBudget {
     pub depth_limit: DepthLimit,
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Capacity(pub i64);
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct FlowsRoot(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for FlowsRoot {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct IdentityProducer(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for IdentityProducer {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -67,12 +82,17 @@ pub struct SessionsDirectories(pub alloc::vec::Vec<harness::FilePath>);
 )]
 pub struct ThreadDatabases(pub alloc::vec::Vec<harness::FilePath>);
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct HookName(pub alloc::string::String);
+pub enum HookName {
+    SessionStart,
+    PermissionRequest,
+    PostToolUse,
+    PostCompact,
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -86,7 +106,18 @@ pub struct Hooks(pub alloc::vec::Vec<HookName>);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct HookClient(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for HookClient {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -100,7 +131,18 @@ pub struct CodexHomes(pub alloc::vec::Vec<harness::FilePath>);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct CodexExecutable(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for CodexExecutable {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -113,7 +155,7 @@ pub enum Set {
     IdentityProducer(IdentityProducer),
     SessionsDirectories(SessionsDirectories),
     ThreadDatabases(ThreadDatabases),
-    SubscriberCapacity(Capacity),
+    SubscriberCapacity(signal_codex_harness_nexus::SubscriberCapacity),
     Hooks(Hooks),
     RemoveHook(HookName),
     HookClient(HookClient),
@@ -132,7 +174,9 @@ pub struct Configuration {
     pub identity_producer_option: core::option::Option<IdentityProducer>,
     pub sessions_directories_option: core::option::Option<SessionsDirectories>,
     pub thread_databases_option: core::option::Option<ThreadDatabases>,
-    pub capacity_option: core::option::Option<Capacity>,
+    pub subscriber_capacity_option: core::option::Option<
+        signal_codex_harness_nexus::SubscriberCapacity,
+    >,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -216,7 +260,7 @@ pub enum ConfigurationField {
     IdentityProducer(IdentityProducer),
     SessionsDirectories(SessionsDirectories),
     ThreadDatabases(ThreadDatabases),
-    SubscriberCapacity,
+    SubscriberCapacity(signal_codex_harness_nexus::SubscriberCapacity),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -224,7 +268,18 @@ pub enum ConfigurationField {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Diagnostic(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Diagnostic {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -244,7 +299,7 @@ pub struct UnwatchableDirectory {
 pub enum ConfigurationRefusal {
     InvalidTextBudget(TextBudget),
     TranslatorSetting,
-    InvalidCapacity(Capacity),
+    InvalidCapacity(signal_codex_harness_nexus::SubscriberCapacity),
     InvalidPath(harness::FilePath),
     Unrecorded(Diagnostic),
     CapacityUnset,
@@ -310,4 +365,17 @@ impl Answerable for Input {
             }
         }
     }
+}
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(1632156777971970220i64),
+    &[::harness::DIGEST, ::signal_codex_harness_nexus::DIGEST],
+);
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }

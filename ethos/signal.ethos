@@ -1,5 +1,6 @@
 Signal
-[ :harness:FilePath ]
+[ :harness:FilePath
+  :signal_codex_harness_nexus:SubscriberCapacity ]
 [ Configure.Set
   Subscribe ]
 [ Configured.Set
@@ -8,12 +9,11 @@ Signal
 [ NodeLimit.Integer
   DepthLimit.Integer
   TextBudget.{ NodeLimit DepthLimit }
-  Capacity.Integer
   FlowsRoot.String
   IdentityProducer.String
   SessionsDirectories.⟦ FilePath ⟧
   ThreadDatabases.⟦ FilePath ⟧
-  HookName.String
+  HookName.[ SessionStart PermissionRequest PostToolUse PostCompact ]
   Hooks.⟦ HookName ⟧
   HookClient.String
   CodexHomes.⟦ FilePath ⟧
@@ -23,7 +23,7 @@ Signal
         IdentityProducer
         SessionsDirectories
         ThreadDatabases
-        SubscriberCapacity.Capacity
+        SubscriberCapacity
         Hooks
         RemoveHook.HookName
         HookClient
@@ -34,7 +34,7 @@ Signal
                   Option<IdentityProducer>
                   Option<SessionsDirectories>
                   Option<ThreadDatabases>
-                  Option<Capacity> }
+                  Option<SubscriberCapacity> }
   HookConfiguration.{ Hooks
                       Option<HookClient>
                       Option<CodexHomes>
@@ -62,7 +62,7 @@ Signal
   UnwatchableDirectory.{ FilePath Diagnostic }
   ConfigurationRefusal.[ InvalidTextBudget.TextBudget
                          TranslatorSetting
-                         InvalidCapacity.Capacity
+                         InvalidCapacity.SubscriberCapacity
                          InvalidPath.FilePath
                          Unrecorded.Diagnostic
                          CapacityUnset

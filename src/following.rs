@@ -12,7 +12,7 @@ impl Following for Configuration {
             Set::IdentityProducer(value) => state.identity_producer_option = Some(value),
             Set::SessionsDirectories(value) => state.sessions_directories_option = Some(value),
             Set::ThreadDatabases(value) => state.thread_databases_option = Some(value),
-            Set::SubscriberCapacity(value) => state.capacity_option = Some(value),
+            Set::SubscriberCapacity(value) => state.subscriber_capacity_option = Some(value),
             // The hook settings are the hook configuration's.
             Set::Hooks(_)
             | Set::RemoveHook(_)
