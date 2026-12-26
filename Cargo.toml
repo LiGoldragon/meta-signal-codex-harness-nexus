@@ -12,8 +12,8 @@ default = []
 datom = ["dep:datom-codec", "dep:protos", "harness/datom", "signal/datom", "signal-codex-harness-nexus/datom"]
 
 [dependencies]
-signal-codex-harness-nexus = { git = "https://github.com/LiGoldragon/signal-codex-harness-nexus", rev = "b27cd68639145ff17714f8b34b881d6cde8f6a78", default-features = false }
-harness = { package = "harness-nexus-library", git = "https://github.com/LiGoldragon/harness-nexus-library", rev = "bf8575a88d862e029f096932eb7de8626d0d4360", default-features = false }
+signal-codex-harness-nexus = { git = "https://github.com/LiGoldragon/signal-codex-harness-nexus", rev = "e3f11b8b6f0ef23b2f3d1f6be87e59904c82441b", default-features = false }
+harness = { package = "harness-nexus-library", git = "https://github.com/LiGoldragon/harness-nexus-library", rev = "032f12a21999837a71e0958435b4acdd0480edbb", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
