@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.9.0 — the Codex meta contract on Flow 1.10.5
+
+Update the meta client together with the public client and the Codex
+Harness pair. The meta contract does not import Flow directly: it names
+the public contract's subscriber capacity and composes its digest, so
+its greeting moves with the public contract. The Configure shape is
+unchanged from the staged turnover.
+
 ## 0.7.0 — the hooks as configuration (guuc 253, p1j5)
 
 A wire change: the contract's text changed, so its digest moved, and a peer
